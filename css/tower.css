@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Resume Tower: the 3D game at the top of the About page
+   ========================================================================== */
+
+.tower-intro {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}
+
+.tower-game {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 320px;
+  max-height: 80vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #9fd0f5;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, 0.18);
+}
+
+.tower-game:focus {
+  outline: none;
+}
+
+.tower-game:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Elements use the hidden attribute; make it win over the display rules below */
+.tower-game [hidden] {
+  display: none !important;
+}
+
+.tower-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- Start screen ---- */
+.tower-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(rgba(10, 20, 45, 0.25), rgba(10, 20, 45, 0.65));
+}
+
+.tower-start h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tower-start p {
+  margin: 0 0 0.75rem;
+  max-width: 40ch;
+}
+
+.tower-start a {
+  color: #ffd76a;
+}
+
+.tower-start .btn-primary:hover,
+.tower-start .btn-primary:focus-visible {
+  color: #fff;
+  border-color: #fff;
+}
+
+.tower-unsupported {
+  cursor: default;
+  background: #2a3350;
+}
+
+/* ---- Overlays while playing ---- */
+.tower-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 120px);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(15, 18, 30, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.tower-restart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tower-restart:hover,
+.tower-restart:focus-visible {
+  background: #fff;
+}
+
+.tower-prompt {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(15, 18, 30, 0.72);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  animation: tower-pulse 1.6s ease-in-out infinite;
+}
+
+.tower-prompt kbd {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2328;
+  font: inherit;
+  font-size: 0.85em;
+  box-shadow: 0 2px 0 #9aa3ad;
+}
+
+@keyframes tower-pulse {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* ---- Section card shown when the elevator doors open ---- */
+.tower-card {
+  --floor-color: var(--color-accent);
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  width: min(330px, 46%);
+  max-height: calc(100% - 120px);
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border-top: 6px solid var(--floor-color);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--color-text);
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: tower-card-in 0.35s ease-out;
+}
+
+@keyframes tower-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.tower-card p {
+  margin: 0 0 0.4rem;
+}
+
+.tower-card-floor {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--floor-color);
+}
+
+.tower-card-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.tower-card-strong {
+  font-weight: 700;
+}
+
+.tower-card-accent {
+  color: var(--floor-color);
+  font-weight: 600;
+}
+
+.tower-card-sub {
+  margin-top: 0.6rem !important;
+  font-weight: 700;
+}
+
+.tower-chips,
+.tower-list {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.tower-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tower-chips li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+
+.tower-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.92rem;
+}
+
+.tower-list li:last-child {
+  border-bottom: 0;
+}
+
+.tower-card a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.tower-card-more {
+  display: inline-block;
+  margin-top: 0.3rem;
+}
+
+.tower-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tower-card-actions .btn {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tower-card .btn-primary {
+  color: #fff;
+}
+
+.tower-card .btn-primary:hover,
+.tower-card .btn-primary:focus-visible {
+  color: var(--color-accent);
+}
+
+/* ---- Speech bubbles above people ---- */
+.tower-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tower-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 14px;
+  background: #fff;
+  color: #1f2328;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tower-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fff;
+}
+
+.tower-bubble.show {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .tower-bubble {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+  }
+}
+
+/* Black screen used between scenes */
+.tower-fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Phones: card goes to the bottom, full width ---- */
+@media (max-width: 640px) {
+  .tower-game {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tower-card {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 64px;
+    width: auto;
+    max-height: 48%;
+  }
+
+  .tower-hud {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower-prompt,
+  .tower-card {
+    animation: none;
+  }
+}
