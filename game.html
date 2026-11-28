@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website - interactive resume game">
+  <meta name="author" content="">
+  <title>Resume Game | Portfolio</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/resume-data.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body data-page="game">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="page page-wide">
+      <header class="page-header game-header">
+        <h1>Resume Game</h1>
+        <p class="page-intro">
+          My resume, as a terminal. Every section you open unlocks an achievement.
+          Collect all six to reveal the secret command.
+        </p>
+      </header>
+
+      <div class="game">
+        <!-- Terminal -->
+        <section class="terminal" id="terminal" aria-label="Resume terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">guest@portfolio: ~</span>
+          </div>
+
+          <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+
+          <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+            <label for="terminal-input" class="term-prompt">guest@portfolio:~$</label>
+            <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off">
+          </form>
+
+          <div class="command-chips" id="command-chips" aria-label="Quick commands"></div>
+        </section>
+
+        <!-- Progress panel -->
+        <aside class="hud" aria-label="Your progress">
+          <p class="hud-label">Rank</p>
+          <p class="hud-rank" id="hud-rank"></p>
+
+          <div class="xp-bar" id="xp-bar" role="progressbar" aria-valuemin="0" aria-label="Experience points">
+            <div class="xp-fill" id="xp-fill"></div>
+          </div>
+          <p class="xp-text" id="xp-text"></p>
+
+          <h2 class="hud-title">Achievements</h2>
+          <ul class="badge-grid" id="badge-grid"></ul>
+        </aside>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

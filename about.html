@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website - About">
+  <meta name="author" content="">
+  <title>About | Portfolio</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <!-- Resume Tower (3D game): Three.js library, then the data it shows, then the game -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/resume-data.js" defer></script>
+  <script src="js/tower-game.js" defer></script>
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="page">
+      <header class="page-header">
+        <h1>About me</h1>
+      </header>
+
+      <!-- Resume Tower: 3D game, built by js/tower-game.js -->
+      <section class="about-section tower-section" aria-labelledby="tower-title">
+        <div class="tower-head">
+          <h2 id="tower-title">Resume Tower</h2>
+          <p class="tower-intro">
+            Take the elevator through my resume: every floor is one section. Press Space (or tap) to move on.
+          </p>
+        </div>
+
+        <div class="tower-game" id="tower-game" tabindex="0" role="region" aria-label="Resume Tower 3D game">
+          <div class="tower-hud" aria-live="polite"></div>
+          <button class="tower-restart" type="button">Restart</button>
+          <div class="tower-card" aria-live="polite" hidden></div>
+          <p class="tower-prompt" aria-live="polite" hidden></p>
+          <div class="tower-fade" aria-hidden="true"></div>
+
+          <div class="tower-start">
+            <h3>Resume Tower</h3>
+            <p>Help her walk into the tower and ride the elevator up, one resume section per floor.</p>
+            <button class="btn btn-primary tower-start-btn" type="button">Start</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About details: compact card grid -->
+      <div class="about-grid">
+        <!-- Background -->
+        <section class="about-card about-card--wide" aria-labelledby="background-title">
+          <div class="about-card-head">
+            <span class="about-badge" aria-hidden="true">x<sub>0</sub></span>
+            <h2 id="background-title">Background</h2>
+          </div>
+          <p>[your text]</p>
+        </section>
+
+        <!-- Skills: one <li> per skill -->
+        <section class="about-card" aria-labelledby="skills-title">
+          <div class="about-card-head">
+            <span class="about-badge" aria-hidden="true">∇</span>
+            <h2 id="skills-title">Skills</h2>
+          </div>
+          <ul class="skill-list">
+            <li>[Skill 1]</li>
+            <li>[Skill 2]</li>
+            <li>[Skill 3]</li>
+          </ul>
+        </section>
+
+        <!-- Certifications: one card per certification -->
+        <section class="about-card" aria-labelledby="certs-title">
+          <div class="about-card-head">
+            <span class="about-badge" aria-hidden="true">∎</span>
+            <h2 id="certs-title">Certifications</h2>
+          </div>
+          <ul class="cert-list">
+            <li class="cert-card">
+              <h3 class="cert-name">[Certification]</h3>
+              <p class="cert-issuer">[Issuer, year]</p>
+            </li>
+            <li class="cert-card">
+              <h3 class="cert-name">[Certification]</h3>
+              <p class="cert-issuer">[Issuer, year]</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Experience / Activities: copy one <li class="timeline-item"> per entry, newest first -->
+        <section class="about-card about-card--wide" aria-labelledby="experience-title">
+          <div class="about-card-head">
+            <span class="about-badge" aria-hidden="true">Δt</span>
+            <h2 id="experience-title">Experience &amp; Activities</h2>
+          </div>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <p class="timeline-years">[Years]</p>
+              <h3 class="timeline-role">[Role]</h3>
+              <p class="timeline-place">[Place]</p>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-years">[Years]</p>
+              <h3 class="timeline-role">[Role]</h3>
+              <p class="timeline-place">[Place]</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
