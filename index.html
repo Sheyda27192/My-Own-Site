@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website - Home">
+  <meta name="author" content="">
+  <title>Home | Portfolio</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/fourier.js" defer></script>
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="hero">
+      <!-- Decorative math layer: purely visual, hidden from screen readers -->
+      <div class="hero-math" aria-hidden="true">
+        <span class="m m1">e<sup>iπ</sup> + 1 = 0</span>
+        <span class="m m2">∫<sub>a</sub><sup>b</sup> f(x) dx</span>
+        <span class="m m3">∑ 1/n² = π²/6</span>
+        <span class="m m4">∇ · F</span>
+        <span class="m m5">φ = (1 + √5) / 2</span>
+        <span class="m m6">lim<sub>x→0</sub> sin x / x = 1</span>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/images/profile.jpg" alt="Portrait of Sheyda Huseynova" width="280" height="280">
+      </div>
+
+      <div class="hero-text">
+        <p class="hero-greeting">Hi, I'm</p>
+        <h1 class="hero-name">Sheyda Huseynova</h1>
+        <p class="hero-title">Mathematics</p>
+        <p class="hero-intro">
+          
+        </p>
+
+        <div class="hero-actions">
+          <a href="about.html" class="btn btn-primary">About me</a>
+          <a href="projects.html" class="btn btn-secondary">See my projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Fourier series: rotating circles that add up to a wave -->
+    <section class="math-lab" aria-labelledby="math-lab-title">
+      <div class="math-lab-head">
+        <p class="math-lab-kicker">Interactive</p>
+        <h2 id="math-lab-title">Circles that draw waves</h2>
+        <p class="math-lab-sub">
+          Any periodic wave can be built from rotating circles. This is a Fourier series.
+          Add more terms and watch the approximation get closer.
+        </p>
+      </div>
+
+      <div class="math-lab-card">
+        <canvas id="fourier-canvas" class="math-lab-canvas" role="img"
+                aria-label="Animation of rotating circles whose combined motion draws a wave"></canvas>
+
+        <p class="math-lab-formula" id="fourier-formula" aria-live="polite"></p>
+
+        <div class="math-lab-controls">
+          <div class="wave-picker" role="group" aria-label="Wave type">
+            <button type="button" class="wave-btn active" data-wave="square" aria-pressed="true">Square</button>
+            <button type="button" class="wave-btn" data-wave="sawtooth" aria-pressed="false">Sawtooth</button>
+            <button type="button" class="wave-btn" data-wave="triangle" aria-pressed="false">Triangle</button>
+          </div>
+
+          <label class="terms-control">
+            <span>Terms <output id="fourier-terms-value">5</output></span>
+            <input type="range" id="fourier-terms" min="1" max="20" value="5">
+          </label>
+
+          <button type="button" class="play-btn" id="fourier-play" aria-label="Pause animation">❚❚</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
