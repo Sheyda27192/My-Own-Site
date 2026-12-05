@@ -15,13 +15,20 @@
 
 const BLOG_POSTS = [
   {
-    title: "[Post title]",
-    description: "[Your description]",
-    media: "assets/images/project1.jpeg",
+    title: "EAPP",
+    description: "Group_A8",
+    media: "assets/images/eapp2.jpeg",
     alt: "[What the image shows]",
-    date: "[Date]",
+    date: "May 2026",
   },
-
+  
+  {
+    title: "Leyli and Macnun Opera",
+    description: "Music class project",
+    media: "assets/images/leyli.jpeg",
+    alt: "[What the image shows]",
+    date: "November 2026",
+  },
   /* Video file example: put the video in assets/videos/ (keep it under ~50 MB;
      GitHub refuses files over 100 MB. For long videos, use YouTube instead.)
   {

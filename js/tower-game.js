@@ -27,7 +27,7 @@
     { floor: 1, id: "lobby", name: "Lobby", color: "#c9a96e" },
     { floor: 2, id: "whoami", name: "Who am I", color: "#ff7a59" },
     { floor: 3, id: "skills", name: "Skills", color: "#3fa34d" },
-    { floor: 4, id: "experience", name: "Experience", color: "#2f6fdf" },
+    { floor: 4, id: "experience", name: "Activities", color: "#2f6fdf" },
     { floor: 5, id: "projects", name: "Projects", color: "#8e5bd8" },
     { floor: 6, id: "certs", name: "Certifications", color: "#e0a100" },
     { floor: 7, id: "contact", name: "Contact", color: "#e0487a" },

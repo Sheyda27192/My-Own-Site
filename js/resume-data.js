@@ -12,18 +12,19 @@ const RESUME = {
 
   // Shown by "skills" as a tree: one group per area
   skills: [
-    { group: "Microsoft", items: ["Excel", "Power Point", "Word"] }
+    { group: "Microsoft", items: ["Python", "Excel", "Power Point", "Word"] }
     ],
 
   // Shown by "experience", newest first
   experience: [
-   // { years: "[Years]", role: "[Role]", place: "[Place]" },
+   { years: "2024", role: "Those who claim to possess more knowledge and ability than they actually have always end up defeated.” An article published in the book “We Learned to Love the Motherland from You”, a publication dedicated to the 100th anniversary of Heydar Aliyev.", place: "Local School" },
     // { years: "[Years]", role: "[Role]", place: "[Place]" },
   ],
 
   // Shown by "certs"
   certifications: [
-    { name: "Mathematics olympiad", issuer: "2022" },
-    { name: "Physics olympiad", issuer: "2023" },
+    { name: "Mathematics olympiad Winner", issuer: "2022" },
+    { name: "Physics olympiad Winner", issuer: "2023" },
+    { name: "Essay Competition - 2nd Place", issuer: "2024" },
   ],
 };
