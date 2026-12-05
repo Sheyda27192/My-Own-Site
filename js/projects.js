@@ -8,8 +8,11 @@
      title     card heading
      summary   1–2 sentences shown on the card
      details   longer text shown in the detail view (array = paragraphs)
-     image     path to screenshot/photo
-     imageAlt  what the image shows (for screen readers)
+     media     ONE of these (the type is detected automatically):
+                 image:    "assets/images/photo.jpg"
+                 video:    "assets/videos/clip.mp4"
+                 YouTube:  "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+     alt       what the image/video shows (for screen readers)
      tags      optional list of tools/topics
      link      optional { label, url } shown in the detail view
    ========================================================================== */
@@ -20,8 +23,8 @@ const PROJECTS = [
     title: "Construction of gates",
     summary: "Consruction of AND, OR, NOT gates",
     details: "A Time Travel Story-Team 14",
-    image: "assets/images/project1.jpeg",
-    imageAlt: "[Screenshot of Project 1]",
+    media: "assets/images/project1.jpeg",
+    alt: "[Screenshot of Project 1]",
     tags: [],
   },
   {
@@ -29,8 +32,8 @@ const PROJECTS = [
     title: "Hour of Code",
     summary: "How to play A Bug Arena Game",
     details: ["A Bug Arena"],
-    image: "assets/images/hourofcode.png",
-    imageAlt: "[Screenshot from Hour of Code]",
+    media: "assets/images/hourofcode.png",
+    alt: "[Screenshot from Hour of Code]",
     tags: [],
   },
   {
@@ -38,8 +41,8 @@ const PROJECTS = [
     title: "Robotics",
     summary: "Writing code for a robot to follow a line",
     details: ["The TV Show-Who wants to be a Quintillionaire"],
-    image: "assets/images/robotics.png",
-    imageAlt: "[Photo of the robot]",
+    media: "assets/images/robotics.png",
+    alt: "[Photo of the robot]",
     tags: [],
   },
 
@@ -49,8 +52,8 @@ const PROJECTS = [
     title: "[your own project]",
     summary: "[your description]",
     details: ["[More details]"],
-    image: "assets/images/my-project.png",
-    imageAlt: "[What the image shows]",
+    media: "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    alt: "[What the video shows]",
     tags: [],
     link: { label: "View on GitHub", url: "https://github.com/[username]/[repo]" },
   },

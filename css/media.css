@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Shared media: card previews (image / video / YouTube) and the pop-up
+   dialog used by the Projects and Blog pages (see js/media.js).
+   ========================================================================== */
+
+/* ---- Card preview ---- */
+.media-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0f1420;
+}
+
+.media-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* Round play button in the middle of video and YouTube previews */
+.media-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(15, 20, 32, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.media-play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.media-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 20, 32, 0.75);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.media-thumb--youtube .media-badge {
+  background: #d42020;
+}
+
+/* Hover effect for any card that contains a preview */
+button:hover .media-thumb-img,
+button:focus-visible .media-thumb-img {
+  transform: scale(1.04);
+}
+
+button:hover .media-play,
+button:focus-visible .media-play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--color-accent);
+}
+
+/* Shown when a file is missing or there is no media */
+.media-missing {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-accent), #6b4fd8);
+}
+
+/* In card previews the label sits low, so the play button doesn't cover it */
+.media-thumb .media-missing {
+  place-items: end center;
+  padding-bottom: 1.25rem;
+}
+
+/* ---- Dialog ---- */
+html.dialog-open {
+  overflow: hidden; /* the page behind doesn't scroll while the dialog is open */
+}
+
+.media-dialog {
+  width: min(860px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.media-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.2s ease-out;
+}
+
+.media-dialog::backdrop {
+  background: rgba(10, 13, 20, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+/* Only the inside scrolls; the box itself always fits the screen */
+.dialog-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Media area: dark background, the whole image is shown (never cropped) */
+.media-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0e16;
+}
+
+.media-stage--image .media-full {
+  width: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  max-height: 65dvh;
+  object-fit: contain;
+}
+
+.media-stage--video .media-full,
+.media-stage--youtube .media-full,
+.media-stage .media-missing {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 65vh;
+  max-height: 65dvh;
+  border: 0;
+  background: #000;
+}
+
+.media-stage .media-missing {
+  background: linear-gradient(135deg, var(--color-accent), #6b4fd8);
+}
+
+.dialog-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.dialog-meta {
+  margin: 0 0 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dialog-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.dialog-text {
+  margin: 0 0 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.dialog-body .btn {
+  margin-top: 0.5rem;
+}
+
+/* Close button: dark circle so it is visible on any image or video */
+.dialog-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(15, 20, 32, 0.75);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+  background: var(--color-accent);
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+@media (max-width: 560px) {
+  .media-dialog {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 12px;
+  }
+
+  .dialog-body {
+    padding: 1.1rem 1.15rem 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-dialog[open] {
+    animation: none;
+  }
+
+  .media-thumb-img,
+  .media-play {
+    transition: none;
+  }
+}

@@ -22,7 +22,7 @@
   /* ---- Settings: edit these ---- */
   const SIGN_TEXT = "Sheyda's Resume";
 
-  // Floor 1 is the lobby; floors 2+ are the resume sections (same as the Resume Game)
+  // Floor 1 is the lobby; floors 2+ are the resume sections
   const FLOORS = [
     { floor: 1, id: "lobby", name: "Lobby", color: "#c9a96e" },
     { floor: 2, id: "whoami", name: "Who am I", color: "#ff7a59" },
@@ -54,11 +54,7 @@
     const msg = document.createElement("p");
     msg.textContent =
       "The 3D game could not start: it needs WebGL and an internet connection to load. " +
-      "You can still explore my resume in the ";
-    const link = document.createElement("a");
-    link.href = "game.html";
-    link.textContent = "terminal Resume Game";
-    msg.append(link, ".");
+      "You can still read my resume in the sections below.";
     ui.start.append(msg);
   }
 

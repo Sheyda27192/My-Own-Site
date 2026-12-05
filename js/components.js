@@ -1,7 +1,7 @@
 /* ==========================================================================
    Shared components: navbar and footer
    Injected into every page so they are defined in one place only.
-   Each page marks itself with <body data-page="home|about|projects">.
+   Each page marks itself with <body data-page="home|about|projects|blog">.
    ========================================================================== */
 
 /* ---- Site settings: edit these in one place ---- */
@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { id: "home", label: "Home", href: "index.html" },
   { id: "about", label: "About", href: "about.html" },
   { id: "projects", label: "Projects", href: "projects.html" },
-  { id: "game", label: "Resume Game", href: "game.html" },
+  { id: "blog", label: "Blog", href: "blog.html" },
 ];
 
 /* ---- Inline SVG icons (no external icon library needed) ---- */

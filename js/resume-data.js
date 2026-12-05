@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Resume data used by the Resume Game (game.html).
+   Resume data used by the Resume Tower game on the About page.
    Projects are not repeated here: the game reads PROJECTS from projects.js.
    Name and links come from SITE in components.js.
    ========================================================================== */

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Blog page: mixed image/video gallery (masonry-style columns)
+   ========================================================================== */
+
+.blog-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 3 300px;
+  column-gap: 1.5rem;
+}
+
+.blog-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+.blog-card {
+  width: 100%;
+  display: block;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.blog-card:hover,
+.blog-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.blog-card:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Varied preview heights make the gallery look mixed, like a photo wall */
+.blog-item:nth-child(3n + 1) .media-thumb {
+  aspect-ratio: 4 / 5;
+}
+
+.blog-item:nth-child(3n + 2) .media-thumb {
+  aspect-ratio: 16 / 10;
+}
+
+.blog-item:nth-child(3n) .media-thumb {
+  aspect-ratio: 1 / 1;
+}
+
+/* Videos always keep the video shape */
+.blog-item:nth-child(n) .media-thumb--youtube,
+.blog-item:nth-child(n) .media-thumb--video {
+  aspect-ratio: 16 / 9;
+}
+
+.blog-card-body {
+  padding: 1rem 1.15rem 1.2rem;
+}
+
+.blog-card-date {
+  margin: 0 0 0.2rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.blog-card-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* Card shows a short preview of the description; the full text is in the dialog */
+.blog-card-text {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-empty {
+  color: var(--color-muted);
+}

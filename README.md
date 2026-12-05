@@ -1,37 +1,43 @@
 # Personal Portfolio Website
 
 My personal portfolio website, built for the **SITE 1101: Principles of Information Systems** individual project.
-It introduces who I am, my background and my projects, and includes two interactive, game-style ways to
-explore my resume: a terminal **Resume Game** and a 3D **Resume Tower**.
+It introduces who I am, my background and my projects, has a blog with photos and videos, and includes a 3D
+**Resume Tower** game for exploring my resume.
 
-**Live site:** https://[username].github.io
+**Live site:** https://sheyda27192.github.io/My-Own-Site/
 
 ## Pages
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | Profile photo, name, title, short intro, links to About and Projects |
-| About | `about.html` | Background, skills, experience & activities, certifications, and the 3D **Resume Tower** game at the bottom |
-| Projects | `projects.html` | Project cards (Project 1, Hour of Code, Robotics); click a card for details |
-| Resume Game | `game.html` | Interactive resume in a terminal: type or tap commands to unlock achievements |
+| Home | `index.html` | Profile photo, name, title, short intro, links to About and Projects, and an interactive Fourier series animation |
+| About | `about.html` | The 3D **Resume Tower** game, then background, skills, experience & activities and certifications |
+| Projects | `projects.html` | Project cards (Project 1, Hour of Code, Robotics); click a card for details. Each project can show an image, a video file or a YouTube video |
+| Blog | `blog.html` | A gallery of posts mixing photos, videos and YouTube videos; each post has a title, a description and its media |
 
 Every page shares the same navbar (with a hamburger menu on phones) and footer with a link to this repository.
 
 ## Features
 
 - **Shared components:** the navbar and footer are defined once and injected into every page.
-- **Data-driven content:** project cards and both games are built from the same data files, so each piece of
-  content is written only once.
-- **Project details:** clicking a project card opens a detail view in a native `<dialog>`.
-- **Resume Game (terminal):** commands open resume sections, unlock achievements and earn XP, with a rank,
-  progress bar, command history (↑/↓), Tab completion and a secret command after all six achievements.
-  Every visit or page reload starts a fresh game; progress is intentionally not saved.
+- **Data-driven content:** project cards, blog posts and the Resume Tower are built from data files, so each
+  piece of content is written only once.
+- **Images, videos and YouTube:** a project or blog post has one `media` value. The site detects its type by
+  itself: a YouTube link becomes an embedded player (with the video's thumbnail on the card), a `.mp4`/`.webm`
+  file becomes a video player, and anything else is shown as an image.
+- **Detail pop-up:** clicking a project or blog card opens a native `<dialog>` with the full media and text.
+  Images are never cropped, the pop-up always fits the screen (only its inside scrolls), and closing it stops
+  any playing video. Close with ×, Escape or a click outside.
+- **Blog gallery:** posts are laid out in masonry-style columns with varied preview heights, so photos and videos
+  mix like a photo wall.
+- **Fourier animation (Home):** rotating circles that add up to a square, sawtooth or triangle wave, with a slider
+  for the number of terms.
 - **Resume Tower (3D):** a short interactive story through a hotel whose floors are resume sections
   (see below).
 - **Responsive and accessible:** works on phones, uses semantic HTML, ARIA labels, keyboard support and respects
   `prefers-reduced-motion`.
-- **Graceful fallbacks:** a missing profile photo shows initials, missing project images show a placeholder, and
-  if WebGL or Three.js is unavailable the 3D game shows a link to the terminal game instead.
+- **Graceful fallbacks:** a missing profile photo shows initials, missing images or videos show a coloured
+  placeholder, and if WebGL or Three.js is unavailable the 3D game shows a short message instead.
 
 ## Resume Tower (About page)
 
@@ -71,7 +77,7 @@ The game pauses automatically when it is scrolled off screen. The building name 
 ├── index.html            # Home page
 ├── about.html            # About page (includes the Resume Tower game)
 ├── projects.html         # Projects page
-├── game.html             # Interactive terminal resume game
+├── blog.html             # Blog page: photo and video gallery
 ├── css/
 │   ├── style.css         # Entry point: imports all other stylesheets
 │   ├── base.css          # Colors, fonts, reset, shared buttons
@@ -80,18 +86,23 @@ The game pauses automatically when it is scrolled off screen. The building name 
 │   ├── home.css          # Home page styles
 │   ├── about.css         # About page styles
 │   ├── tower.css         # Resume Tower overlays: prompt, speech bubbles, section card
-│   ├── projects.css      # Project cards and detail dialog
-│   └── game.css          # Resume game: terminal, achievements panel
+│   ├── projects.css      # Project cards and tags
+│   ├── media.css         # Shared media previews (image/video/YouTube) and the detail pop-up
+│   └── blog.css          # Blog gallery
 ├── js/
 │   ├── components.js     # Builds the shared navbar and footer; site name and links (SITE)
 │   ├── main.js           # Page behavior (e.g. profile photo fallback)
-│   ├── projects.js       # Project data (PROJECTS): used by the Projects page and both games
-│   ├── project-cards.js  # Renders project cards and the detail dialog
+│   ├── fourier.js        # Home page Fourier series animation
+│   ├── media.js          # Shared: detects image/video/YouTube, builds previews and the pop-up
+│   ├── projects.js       # Project data (PROJECTS): used by the Projects page and the Resume Tower
+│   ├── project-cards.js  # Renders project cards
+│   ├── blog-data.js      # Blog posts (BLOG_POSTS)
+│   ├── blog.js           # Renders the blog gallery
 │   ├── resume-data.js    # Resume data (RESUME): skills, experience, certifications
-│   ├── game.js           # Resume Game logic
 │   └── tower-game.js     # Resume Tower: 3D scenes, people, elevator and story
 └── assets/
-    └── images/           # Profile photo, project screenshots, favicon
+    ├── images/           # Profile photo, project and blog images, favicon
+    └── videos/           # Video files for projects and blog posts
 ```
 
 **How the code is organized**
@@ -103,15 +114,25 @@ The game pauses automatically when it is scrolled off screen. The building name 
   - `js/components.js` → `SITE`: name, GitHub and LinkedIn links
   - `js/resume-data.js` → `RESUME`: title, short bio, skills, experience, certifications
   - `js/projects.js` → `PROJECTS`: add a project by adding one object to the array
+  - `js/blog-data.js` → `BLOG_POSTS`: add a post with a title, description and media
+- Media is set with one `media` value, for example:
+  ```js
+  media: "assets/images/robotics.jpg"                    // image
+  media: "assets/videos/robotics.mp4"                    // video file
+  media: "https://www.youtube.com/watch?v=XXXXXXXXXXX"   // YouTube
+  ```
+  GitHub rejects files over 100 MB, so long videos are better uploaded to YouTube.
+- `js/media.js` is shared by the Projects and Blog pages, so both use the same previews and pop-up.
 - `js/tower-game.js` is wrapped in a function so it adds nothing to the global scope. It is split into clear
   sections: helpers and textures, animation tweens, people, the outside scene, the inside scene, camera, overlay UI
   and the story steps (one function per Space press).
 
 ## Technologies used
 
-- **HTML5**: page structure, native `<dialog>` for project details
-- **CSS3**: custom properties (variables), Flexbox, Grid, media queries for mobile, animations
-- **JavaScript (vanilla)**: shared components, data-driven project cards, the Resume Game and the Resume Tower story
+- **HTML5**: page structure, native `<dialog>` for project and blog details, `<video>` and YouTube embeds
+- **CSS3**: custom properties (variables), Flexbox, Grid, multi-column gallery, media queries for mobile, animations
+- **JavaScript (vanilla)**: shared components, data-driven project cards and blog gallery, the Fourier animation
+  (canvas) and the Resume Tower story
 - **Three.js r128** (loaded from cdnjs): the only library, used just for the 3D Resume Tower. The scenery is built
   from simple shapes and textures drawn in code, so there are no 3D model or image files to download.
 - **Git & GitHub**: version control
@@ -124,15 +145,11 @@ No build step or installation needed.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/[username]/[username].github.io.git
-   cd [username].github.io
+   git clone https://github.com/Sheyda27192/My-Own-Site.git
+   cd My-Own-Site
    ```
 2. Open `index.html` in a browser, **or** (recommended) use the **Live Server** extension in VS Code:
    right-click `index.html` → **Open with Live Server**. The page reloads automatically when you save a file.
 
-The Resume Tower needs an internet connection the first time, to load Three.js from the CDN.
-
-## Resume Game commands
-
-`help`, `whoami`, `skills`, `experience`, `projects`, `open <number>`, `certs`, `contact`, `ls`, `clear`, `reset`.
-Unlock all six achievements to discover the secret command.
+The Resume Tower needs an internet connection the first time, to load Three.js from the CDN. YouTube videos
+need Live Server or the live site: YouTube refuses to play inside a page opened straight from a file.
