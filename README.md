@@ -12,10 +12,11 @@ It introduces who I am, my background and my projects, has a blog with photos an
 | --- | --- | --- |
 | Home | `index.html` | Profile photo, name, title, short intro, links to About and Projects, and an interactive Fourier series animation |
 | About | `about.html` | The 3D **Resume Tower** game, then background, skills, experience & activities and certifications |
-| Projects | `projects.html` | Project cards (Project 1, Hour of Code, Robotics); click a card for details. Each project can show an image, a video file or a YouTube video |
+| Projects | `projects.html` | Project cards: Construction of gates (image), Hour of Code and Robotics (YouTube videos); click a card for details |
 | Blog | `blog.html` | A gallery of posts mixing photos, videos and YouTube videos; each post has a title, a description and its media |
 
-Every page shares the same navbar (with a hamburger menu on phones) and footer with a link to this repository.
+Every page shares the same navbar (Home, About, Projects, Blog, with a hamburger menu on phones) and footer
+(a David Hilbert quote and links to this repository, my LinkedIn and the live site).
 
 ## Features
 
@@ -27,7 +28,8 @@ Every page shares the same navbar (with a hamburger menu on phones) and footer w
   file becomes a video player, and anything else is shown as an image.
 - **Detail pop-up:** clicking a project or blog card opens a native `<dialog>` with the full media and text.
   Images are never cropped, the pop-up always fits the screen (only its inside scrolls), and closing it stops
-  any playing video. Close with ×, Escape or a click outside.
+  any playing video. Close with ×, Escape or a click outside. YouTube items also get a **Watch on YouTube**
+  button.
 - **Blog gallery:** posts are laid out in masonry-style columns with varied preview heights, so photos and videos
   mix like a photo wall.
 - **Fourier animation (Home):** rotating circles that add up to a square, sawtooth or triangle wave, with a slider
@@ -37,11 +39,12 @@ Every page shares the same navbar (with a hamburger menu on phones) and footer w
 - **Responsive and accessible:** works on phones, uses semantic HTML, ARIA labels, keyboard support and respects
   `prefers-reduced-motion`.
 - **Graceful fallbacks:** a missing profile photo shows initials, missing images or videos show a coloured
-  placeholder, and if WebGL or Three.js is unavailable the 3D game shows a short message instead.
+  placeholder, a YouTube video that can't be embedded shows its thumbnail with a link to YouTube, and if WebGL
+  or Three.js is unavailable the 3D game shows a short message instead.
 
 ## Resume Tower (About page)
 
-A 3D game at the bottom of the About page. Click the game, then press **Space** (or tap on a phone) to move the
+A 3D game at the top of the About page. Click the game, then press **Space** (or tap on a phone) to move the
 story forward one step at a time:
 
 1. **Outside:** a sunny plaza in front of a modern glass hotel with "Sheyda's Resume" on the roof, with trees,
@@ -151,5 +154,6 @@ No build step or installation needed.
 2. Open `index.html` in a browser, **or** (recommended) use the **Live Server** extension in VS Code:
    right-click `index.html` → **Open with Live Server**. The page reloads automatically when you save a file.
 
-The Resume Tower needs an internet connection the first time, to load Three.js from the CDN. YouTube videos
-need Live Server or the live site: YouTube refuses to play inside a page opened straight from a file.
+The Resume Tower needs an internet connection the first time, to load Three.js from the CDN. YouTube videos play
+inside the site only with Live Server or on the live site. YouTube refuses to play in a page opened straight
+from a file (error 153), so in that case the site shows the video's thumbnail with a link to YouTube instead.
