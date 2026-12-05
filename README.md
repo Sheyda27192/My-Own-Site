@@ -30,8 +30,8 @@ Every page shares the same navbar (Home, About, Projects, Blog, with a hamburger
   Images are never cropped, the pop-up always fits the screen (only its inside scrolls), and closing it stops
   any playing video. Close with ×, Escape or a click outside. YouTube items also get a **Watch on YouTube**
   button.
-- **Blog gallery:** posts are laid out in masonry-style columns with varied preview heights, so photos and videos
-  mix like a photo wall.
+- **Blog gallery:** photos and videos sit in a grid where every card has the same size, so the gallery stays tidy
+  whatever the shape of the original image.
 - **Fourier animation (Home):** rotating circles that add up to a square, sawtooth or triangle wave, with a slider
   for the number of terms.
 - **Resume Tower (3D):** a short interactive story through a hotel whose floors are resume sections
@@ -133,7 +133,7 @@ The game pauses automatically when it is scrolled off screen. The building name 
 ## Technologies used
 
 - **HTML5**: page structure, native `<dialog>` for project and blog details, `<video>` and YouTube embeds
-- **CSS3**: custom properties (variables), Flexbox, Grid, multi-column gallery, media queries for mobile, animations
+- **CSS3**: custom properties (variables), Flexbox, Grid, media queries for mobile, animations
 - **JavaScript (vanilla)**: shared components, data-driven project cards and blog gallery, the Fourier animation
   (canvas) and the Resume Tower story
 - **Three.js r128** (loaded from cdnjs): the only library, used just for the 3D Resume Tower. The scenery is built

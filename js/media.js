@@ -58,7 +58,8 @@ function createMediaThumb(src, alt, label) {
   if (type === "image") {
     wrap.appendChild(safeImage(src, alt, "media-thumb-img", label));
   } else if (type === "youtube") {
-    const thumb = `https://img.youtube.com/vi/${youtubeId(src)}/hqdefault.jpg`;
+    // mqdefault is 16:9 without the black bars that hqdefault has
+    const thumb = `https://img.youtube.com/vi/${youtubeId(src)}/mqdefault.jpg`;
     wrap.appendChild(safeImage(thumb, alt, "media-thumb-img", label));
   } else if (type === "video") {
     // Shows the first frame; muted and without controls so the card stays a button

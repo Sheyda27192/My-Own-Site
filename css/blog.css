@@ -1,23 +1,25 @@
 /* ==========================================================================
-   Blog page: mixed image/video gallery (masonry-style columns)
+   Blog page: image/video gallery, every card the same size
    ========================================================================== */
 
 .blog-gallery {
   list-style: none;
   margin: 0;
   padding: 0;
-  columns: 3 300px;
-  column-gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
 
+/* Cards in the same row stretch to the same height */
 .blog-item {
-  break-inside: avoid;
-  margin-bottom: 1.5rem;
+  display: flex;
 }
 
 .blog-card {
   width: 100%;
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   text-align: left;
   font: inherit;
@@ -41,26 +43,13 @@
   outline-offset: 2px;
 }
 
-/* Varied preview heights make the gallery look mixed, like a photo wall */
-.blog-item:nth-child(3n + 1) .media-thumb {
-  aspect-ratio: 4 / 5;
-}
-
-.blog-item:nth-child(3n + 2) .media-thumb {
-  aspect-ratio: 16 / 10;
-}
-
-.blog-item:nth-child(3n) .media-thumb {
-  aspect-ratio: 1 / 1;
-}
-
-/* Videos always keep the video shape */
-.blog-item:nth-child(n) .media-thumb--youtube,
-.blog-item:nth-child(n) .media-thumb--video {
-  aspect-ratio: 16 / 9;
+/* Same preview size for every post: images, videos and YouTube */
+.blog-card .media-thumb {
+  aspect-ratio: 4 / 3;
 }
 
 .blog-card-body {
+  flex: 1;
   padding: 1rem 1.15rem 1.2rem;
 }
 
