@@ -193,8 +193,45 @@ html.dialog-open {
   overflow-wrap: anywhere;
 }
 
-.dialog-body .btn {
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 0.5rem;
+}
+
+/* YouTube thumbnail with a link, shown when the player can't be embedded */
+.media-stage .media-yt-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 65vh;
+  max-height: 65dvh;
+  background-color: #000;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+  text-decoration: none;
+}
+
+.media-yt-text {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: #d42020;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.media-yt-link:hover .media-play,
+.media-yt-link:focus-visible .media-play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #d42020;
 }
 
 /* Close button: dark circle so it is visible on any image or video */

@@ -92,13 +92,21 @@ function createMediaFull(src, alt, label) {
   if (type === "image") {
     stage.appendChild(safeImage(src, alt, "media-full", label));
   } else if (type === "youtube") {
-    const frame = mediaEl("iframe", "media-full");
-    frame.src = `https://www.youtube-nocookie.com/embed/${youtubeId(src)}?rel=0`;
-    frame.title = alt || label;
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    stage.appendChild(frame);
+    const id = youtubeId(src);
+    if (location.protocol === "file:") {
+      // YouTube refuses to play in pages opened straight from a file (error 153),
+      // so show the thumbnail with a link instead of a broken player.
+      stage.appendChild(youtubeFallback(id, alt || label));
+    } else {
+      const frame = mediaEl("iframe", "media-full");
+      const origin = encodeURIComponent(location.origin);
+      frame.src = `https://www.youtube.com/embed/${id}?rel=0&playsinline=1&origin=${origin}`;
+      frame.title = alt || label;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      stage.appendChild(frame);
+    }
   } else if (type === "video") {
     const video = mediaEl("video", "media-full");
     video.src = src;
@@ -112,6 +120,24 @@ function createMediaFull(src, alt, label) {
     stage.appendChild(mediaPlaceholder("media-full", label));
   }
   return stage;
+}
+
+function youtubeWatchUrl(id) {
+  return `https://www.youtube.com/watch?v=${id}`;
+}
+
+/* Thumbnail that links to YouTube, used where the embedded player can't run */
+function youtubeFallback(id, label) {
+  const link = mediaEl("a", "media-full media-yt-link");
+  link.href = youtubeWatchUrl(id);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", `Watch "${label}" on YouTube`);
+  link.style.backgroundImage = `url("https://img.youtube.com/vi/${id}/hqdefault.jpg")`;
+  const play = mediaEl("span", "media-play");
+  play.setAttribute("aria-hidden", "true");
+  link.append(play, mediaEl("span", "media-yt-text", "Watch on YouTube"));
+  return link;
 }
 
 /* ---- Dialog (created once, shared by every page that needs it) ---- */
@@ -173,12 +199,22 @@ function openMediaDialog(item) {
   const paragraphs = Array.isArray(item.text) ? item.text : [item.text];
   paragraphs.filter(Boolean).forEach((p) => body.appendChild(mediaEl("p", "dialog-text", p)));
 
-  if (item.link) {
-    const link = mediaEl("a", "btn btn-primary", item.link.label);
-    link.href = item.link.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    body.appendChild(link);
+  const links = [];
+  if (item.link) links.push(["btn btn-primary", item.link.label, item.link.url]);
+  // Always offer YouTube itself too, in case the embedded player is blocked
+  if (mediaType(item.media) === "youtube") {
+    links.push(["btn btn-secondary", "Watch on YouTube", youtubeWatchUrl(youtubeId(item.media))]);
+  }
+  if (links.length) {
+    const actions = mediaEl("div", "dialog-actions");
+    links.forEach(([cls, text, url]) => {
+      const a = mediaEl("a", cls, text);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      actions.appendChild(a);
+    });
+    body.appendChild(actions);
   }
   scroll.appendChild(body);
 
