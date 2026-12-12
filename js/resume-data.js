@@ -15,6 +15,10 @@ const RESUME = {
     { group: "Microsoft", items: ["Python", "Excel", "Power Point", "Word"] }
     ],
 
+  // Shown on the Hobbies and Languages floors
+  hobbies: ["Drawing", "Reading", "Art appreciation", "Exploring world cultures and countries"],
+  languages: ["English", "Russian", "Turkish"],
+
   // Shown by "experience", newest first
   experience: [
    { years: "2024", role: "Those who claim to possess more knowledge and ability than they actually have always end up defeated.” An article published in the book “We Learned to Love the Motherland from You”, a publication dedicated to the 100th anniversary of Heydar Aliyev.", place: "Local School" },

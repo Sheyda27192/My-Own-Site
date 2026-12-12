@@ -49,12 +49,15 @@ story forward one step at a time:
 
 1. **Outside:** a sunny plaza in front of a modern glass hotel with "Sheyda's Resume" on the roof, with trees,
    flowers, benches, street lamps, flags, a fountain, a street with parked cars, a city skyline, clouds, flying
-   birds and people walking by. The girl walks a short distance to the entrance and the doorman greets her.
+   birds and people walking by. The girl, with glasses and a suitcase, waves, then walks to the entrance, where the
+   doorman greets her.
 2. **Inside:** she enters the lobby (marble floor, chandelier, reception desk, lounge). The receptionist, the
    guests and the bellboy turn towards her, wave and say hello in speech bubbles.
-3. **Elevator:** she walks to the elevator, gets in and turns to the button panel. Next to each floor number is
+3. **Check-in:** she goes to the reception, the receptionist registers her and gives her the key to room 901.
+4. **Luggage:** the bellboy takes her suitcase and puts it on the luggage cart.
+5. **Elevator:** she walks to the elevator, gets in and turns to the button panel. Next to each floor number is
    a resume section.
-4. **Floors:** each press rides one floor up. The doors open on a corridor showing the floor's name, and a card
+6. **Floors:** each press rides one floor up. The doors open on a corridor showing the floor's name, and a card
    shows that section's content:
 
    | Floor | Section |
@@ -62,12 +65,14 @@ story forward one step at a time:
    | 1 | Lobby |
    | 2 | Who am I |
    | 3 | Skills |
-   | 4 | Experience |
-   | 5 | Projects |
-   | 6 | Certifications |
-   | 7 | Contact |
+   | 4 | Hobbies |
+   | 5 | Languages |
+   | 6 | Activities |
+   | 7 | Projects |
+   | 8 | Certifications |
+   | 9 | Contact |
 
-5. **Finale:** on the top floor the view moves outside, the sky turns to sunset, the windows light up and
+7. **Finale:** on the top floor the view moves outside, the sky turns to sunset, the windows light up and
    fireworks burst over the roof. A **Play again** button restarts the tour.
 
 The game pauses automatically when it is scrolled off screen. The building name is set in one place: the
