@@ -2131,9 +2131,3 @@ should stay?
 
 File operation: update `Chat.md`
 Result:  Added this conversation
-
----
-
-## Instructions for Cursor
-
-Read this conversation as background context for the existing portfolio project. First inspect the actual files in the currently open workspace; do not assume every earlier implementation detail is still present. Preserve the user's requirements and decisions. Do not recreate missing conversation messages, code diffs, or tool outputs. If the history and current project files disagree, report the difference before making consequential changes. Wait for the user's next instruction before editing files.
