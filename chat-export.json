@@ -401,7 +401,7 @@
       "id": 67,
       "role": "assistant",
       "type": "tool_activity",
-      "content": "File operation: create `~\\AppData\\Local\\Temp\\codex\\954a3f8cc330b205\\f28f3e93-661a-448c-8d16-3a5 3ec6f5eb7\\scratchpad\\mobile.html`\nResult:  Wrote 10 lines to ~\\AppData\\Local\\Temp\\codex\\954a3f8cc330b205\\f28f3e9\n3-661a-448c-8d16-3a53ec6f5eb7\\scratchpad\\mobile.html\n1 <!doctype html>\n2 <html><head><meta charset=\"utf-8\"><style>\n3 body{margin:0;display:flex;gap:16px;background:#888;padding:8px;\nalign-items:flex-start}\n4 iframe{width:360px;height:1500px;border:0;background:#fff}\n5 </style></head><body>\n6 <iframe src=\"file:///C:/Users/khuseynov/Desktop/Test%20Sayt/index.html\"></iframe>\n7 <iframe src=\"file:///C:/Users/khuseynov/Desktop/Test%20Sayt/about.html\"></iframe>\n… +3 lines\nFile inspection: 1 file(s) read, ran 1 shell command"
+      "content": "File operation: create `~\\AppData\\Local\\Temp\\codex\\954a3f8cc330b205\\f28f3e93-661a-448c-8d16-3a5 3ec6f5eb7\\scratchpad\\mobile.html`\nResult:  Wrote 10 lines to ~\\AppData\\Local\\Temp\\codex\\954a3f8cc330b205\\f28f3e9\n3-661a-448c-8d16-3a53ec6f5eb7\\scratchpad\\mobile.html\n1 <!doctype html>\n2 <html><head><meta charset=\"utf-8\"><style>\n3 body{margin:0;display:flex;gap:16px;background:#888;padding:8px;\nalign-items:flex-start}\n4 iframe{width:360px;height:1500px;border:0;background:#fff}\n5 </style></head><body>\n6 <iframe src=\"file:///C:/Users/shuseynov/Desktop/Test%20Sayt/index.html\"></iframe>\n7 <iframe src=\"file:///C:/Users/shuseynova/Desktop/Test%20Sayt/about.html\"></iframe>\n… +3 lines\nFile inspection: 1 file(s) read, ran 1 shell command"
     },
     {
       "id": 68,

@@ -1261,8 +1261,8 @@ Result:  Wrote 10 lines to ~\AppData\Local\Temp\codex\954a3f8cc330b205\f28f3e9
 align-items:flex-start}
 4 iframe{width:360px;height:1500px;border:0;background:#fff}
 5 </style></head><body>
-6 <iframe src="file:///C:/Users/khuseynov/Desktop/Test%20Sayt/index.html"></iframe>
-7 <iframe src="file:///C:/Users/khuseynov/Desktop/Test%20Sayt/about.html"></iframe>
+6 <iframe src="file:///C:/Users/shuseynova/Desktop/Test%20Sayt/index.html"></iframe>
+7 <iframe src="file:///C:/Users/shuseynova/Desktop/Test%20Sayt/about.html"></iframe>
 … +3 lines
 ```
 
