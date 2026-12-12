@@ -1,12 +1,3 @@
-# Project context
-
-- Course: SITE 1101
-- Project: static personal portfolio website
-- Requested stack: HTML, CSS, vanilla JavaScript; deployment target: GitHub Pages
-- Main pages and features discussed: Home, About, Projects, terminal-style Resume Game, and 3D Resume Tower
-
----
-
 ### 001 — User message
 
 Start a brainstorming session for the portfolio project.

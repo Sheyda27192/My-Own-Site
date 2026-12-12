@@ -1,10 +1,4 @@
 {
-  "project_context": {
-    "course": "SITE 1101",
-    "project": "static personal portfolio website",
-    "stack": "HTML, CSS, vanilla JavaScript; deployment target: GitHub Pages",
-    "features": "Home, About, Projects, terminal-style Resume Game, and 3D Resume Tower"
-  },
   "message_count": 141,
   "messages": [
     {
